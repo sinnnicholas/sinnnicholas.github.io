@@ -3,108 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicholas Sinn</title>
-<meta name="description" content="Nicholas Sinn — I design and direct the building of web systems for a student-run peer-support organisation. Case studies of Badger SPILL, Badger Supports Connect, and Badger Supports Public.">
+<title>Nicholas Sinn — portfolio</title>
+<meta name="description" content="Nicholas Sinn designs and directs the building of web systems for a student-run peer-support organisation: Badger SPILL, Badger Supports Connect, and Badger Supports Public. Case studies, decisions, and how the work was verified.">
+<meta property="og:title" content="Nicholas Sinn — portfolio">
+<meta property="og:description" content="Three production web systems, designed and directed: the decisions behind them, and how each one was checked.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sinnnicholas.github.io">
 <style>
   :root {
-    --ink: #1a1a1a;
-    --muted: #555;
-    --line: #ddd;
-    --accent: #7a1f1f;
-    --bg: #fff;
+    --bg: #f2ebe1;
+    --surface: #fffdf8;
+    --surface-soft: #f8f2e7;
+    --ink: #2a374b;
+    --muted: #55677e;
+    --line: #ddd0ba;
+    --red: #c5050c;
+    --blue: #2f6690;
+    --soft-blue: #7aaac6;
+    --pink: #e6a0ca;
+    --green: #256a46;
+    --live-bg: #e2f1e6;
+    --gold: #bf8700;
+    --shadow: 0 2px 6px rgba(42, 55, 75, 0.08), 0 14px 34px rgba(42, 55, 75, 0.08);
+    --cycle-1: #c5050c; --cycle-2: #0969da; --cycle-3: #1a7f37; --cycle-4: #bf8700; --cycle-5: #8250df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141c29;
+      --surface: #1e2a3d;
+      --surface-soft: #1a2536;
+      --ink: #f2ebe1;
+      --muted: #aebccf;
+      --line: #33445e;
+      --red: #ff9490;
+      --blue: #87b2cf;
+      --live-bg: #1d3a2a;
+      --green: #7fc79b;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 14px 34px rgba(0, 0, 0, 0.35);
+      --cycle-1: #ff9490; --cycle-2: #4493f8; --cycle-3: #3fb950; --cycle-4: #d29922; --cycle-5: #bc8cff;
+    }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    color: var(--ink);
     background: var(--bg);
-    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     line-height: 1.6;
-  }
-  main {
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 3rem 1.25rem 4rem;
-  }
-  h1 {
-    font-size: 2.2rem;
-    margin: 0 0 0.5rem;
-    font-weight: normal;
-  }
-  .headline {
-    font-size: 1.15rem;
-    margin: 0 0 0.75rem;
-  }
-  .where {
-    color: var(--muted);
-    margin: 0 0 2rem;
-  }
-  h2 {
     font-size: 1.05rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--blue); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 20;
+    background: var(--ink); color: var(--bg); padding: 0.5rem 1rem; border-radius: 999px;
+    transition: top 0.15s ease;
+  }
+  .skip:focus { top: 0.75rem; color: var(--bg); }
+
+  /* slim sticky bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
-    padding-bottom: 0.35rem;
-    margin: 2.5rem 0 1rem;
-    font-weight: normal;
   }
-  .project { margin-bottom: 1.75rem; }
-  .project h3 {
-    font-size: 1.2rem;
-    margin: 0 0 0.35rem;
-    font-weight: normal;
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 0.6rem; padding-bottom: 0.6rem;
   }
-  .project p { margin: 0 0 0.4rem; }
-  .links { font-size: 0.95rem; }
-  a { color: var(--accent); }
-  ul { padding-left: 1.2rem; }
-  li { margin-bottom: 0.3rem; }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.95rem;
+  .topbar .name { font-weight: 800; letter-spacing: -0.01em; }
+  .topbar nav a {
+    color: var(--ink); text-decoration: none; margin-left: 1.1rem; font-size: 0.98rem;
+  }
+  .topbar nav a:hover { text-decoration: underline; }
+
+  /* hero */
+  header.hero { padding: 3.2rem 0 0; }
+  h1.greeting {
+    font-size: clamp(2.6rem, 7.5vw, 4.6rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.1rem;
+    color: var(--red);
+  }
+  h1.greeting .l { animation: cycle 72s linear infinite; }
+  @keyframes cycle {
+    0% { color: var(--cycle-1); } 20% { color: var(--cycle-2); }
+    40% { color: var(--cycle-3); } 60% { color: var(--cycle-4); }
+    80% { color: var(--cycle-5); } 100% { color: var(--cycle-1); }
+  }
+  .role { font-size: 1.22rem; max-width: 46rem; margin: 0 0 0.9rem; }
+  .role strong { font-weight: 700; }
+  .where { color: var(--muted); margin: 0 0 1.4rem; max-width: 46rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0 0 0.4rem; padding: 0; list-style: none; }
+  .chips a {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    border: 1.5px solid var(--ink); border-radius: 999px;
+    padding: 0.32rem 0.85rem;
+    color: var(--ink); text-decoration: none; font-size: 0.97rem; font-weight: 600;
+    background: var(--surface);
+  }
+  .chips a:hover { background: var(--surface-soft); }
+  .chips .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; flex: none; }
+  .scene { display: block; width: 100%; height: auto; margin-top: 0.6rem; }
+  .scene img { display: block; width: 100%; height: auto; }
+
+  /* proof strip */
+  .proof {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
+    margin: 1.6rem 0 0;
+  }
+  .proof .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1rem 1.1rem; box-shadow: var(--shadow);
+  }
+  .proof .num { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .proof .cap { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+
+  /* sections */
+  section { padding-top: 3rem; }
+  h2 {
+    font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em;
+    margin: 0 0 1.2rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
+  }
+  .paws { display: block; width: 100%; height: auto; margin: 2.6rem 0 0; }
+  .paws img { display: block; width: 100%; height: auto; }
+
+  /* project cards */
+  .project {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.5rem 1.35rem;
+    margin-bottom: 1.6rem;
+  }
+  .project-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .project-head .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+  .project-head h3 { font-size: 1.45rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .live {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: var(--live-bg); color: var(--green);
+    font-size: 0.85rem; font-weight: 700;
+    border-radius: 999px; padding: 0.14rem 0.6rem;
+  }
+  .live .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--green); }
+  .project .url { margin: 0.15rem 0 0.4rem 1.3rem; }
+  .project .one-line { margin: 0 0 1rem 1.3rem; font-size: 1.08rem; }
+  .frame {
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: var(--surface-soft); margin: 0 0 0.5rem;
+  }
+  .frame .bar {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.45rem 0.8rem; border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .frame .bar .d { width: 0.62rem; height: 0.62rem; border-radius: 50%; }
+  .frame .bar .addr {
+    margin-left: 0.4rem; font-size: 0.85rem; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.7rem;
+    background: var(--surface-soft);
+  }
+  .frame img { display: block; width: 100%; height: auto; }
+  figcaption { color: var(--muted); font-size: 0.94rem; margin: 0 0 1.1rem; }
+  .decision {
+    border-left: 5px solid var(--soft-blue);
+    background: var(--surface-soft);
+    border-radius: 0 12px 12px 0;
+    padding: 0.9rem 1.1rem;
+    margin: 0 0 1rem;
+  }
+  .decision .kicker {
+    text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.78rem;
+    font-weight: 800; color: var(--muted); margin: 0 0 0.3rem;
+  }
+  .decision p { margin: 0; }
+  .proof-list { margin: 0 0 1.1rem; padding-left: 1.25rem; }
+  .proof-list li { margin-bottom: 0.35rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .project-links a {
+    display: inline-block; border-radius: 999px; padding: 0.42rem 1rem;
+    text-decoration: none; font-weight: 700; font-size: 0.97rem;
+    border: 1.5px solid var(--ink); color: var(--ink); background: var(--surface);
+  }
+  .project-links a.primary { background: var(--ink); color: var(--bg); }
+  .project-links a:hover { filter: brightness(1.06); }
+
+  /* how I work */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-bottom: 1.1rem; }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1rem 1.1rem; box-shadow: var(--shadow);
+  }
+  .step .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    background: var(--red); color: #fff; font-weight: 800; font-size: 0.95rem;
+    margin-bottom: 0.45rem;
+  }
+  @media (prefers-color-scheme: dark) { .step .n { color: #141c29; } }
+  .step h3 { margin: 0 0 0.3rem; font-size: 1.08rem; }
+  .step p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  .honest { max-width: 48rem; }
+
+  /* also */
+  .roles { list-style: none; padding: 0; margin: 0; }
+  .roles li {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 0.85rem 1.1rem; margin-bottom: 0.7rem; box-shadow: var(--shadow);
+  }
+
+  footer { padding: 1rem 0 3rem; }
+  footer .closing-line { font-size: 1.05rem; margin: 0.6rem 0 0.2rem; }
+  footer .fine { color: var(--muted); font-size: 0.94rem; }
+
+  @media (max-width: 56rem) {
+    .proof { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 34rem) {
+    .steps { grid-template-columns: 1fr; }
+    .project { padding: 1.1rem 1rem 1rem; }
+    .project .one-line, .project .url { margin-left: 0; }
+    .topbar nav a { margin-left: 0.7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    h1.greeting .l { animation: none; }
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to the projects</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="name">nicholas sinn</span>
+    <nav aria-label="On this page">
+      <a href="#projects">projects</a>
+      <a href="#how">how I work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="greeting" aria-label="Hey, I'm Nicholas Sinn"><span aria-hidden="true"><span class="l" style="animation-delay:-0.0s">h</span><span class="l" style="animation-delay:-2.5s">e</span><span class="l" style="animation-delay:-5.0s">y</span><span class="l" style="animation-delay:-7.5s">,</span> <span class="l" style="animation-delay:-12.5s">i</span><span class="l" style="animation-delay:-15.0s">'</span><span class="l" style="animation-delay:-17.5s">m</span> <span class="l" style="animation-delay:-22.5s">n</span><span class="l" style="animation-delay:-25.0s">i</span><span class="l" style="animation-delay:-27.5s">c</span><span class="l" style="animation-delay:-30.0s">h</span><span class="l" style="animation-delay:-32.5s">o</span><span class="l" style="animation-delay:-35.0s">l</span><span class="l" style="animation-delay:-37.5s">a</span><span class="l" style="animation-delay:-40.0s">s</span> <span class="l" style="animation-delay:-45.0s">s</span><span class="l" style="animation-delay:-47.5s">i</span><span class="l" style="animation-delay:-50.0s">n</span><span class="l" style="animation-delay:-52.5s">n</span></span></h1>
+    <p class="role">I <strong>design and direct the building of web systems</strong> for Badger Supports, a student-run peer-support organisation at UW–Madison — specifying what gets built, setting the privacy, accessibility, and records rules it has to meet, and reviewing every change before it ships. The code is written by AI coding agents under my direction; <strong>the decisions, the standards, and the accountability are mine.</strong></p>
+    <p class="where">Madison, Wisconsin · UW–Madison, Political Science (B.A. with Honors, May 2026), Certificate in Public Policy · I plan to start law school in fall 2027.</p>
+    <ul class="chips">
+      <li><a href="https://www.linkedin.com/in/nicholassinn/"><span class="dot" style="background:#0969da"></span>LinkedIn</a></li>
+      <li><a href="mailto:sinnnicholas@gmail.com"><span class="dot" style="background:#c5050c"></span>sinnnicholas@gmail.com</a></li>
+      <li><a href="https://github.com/sinnnicholas"><span class="dot" style="background:#8250df"></span>GitHub</a></li>
+      <li><a href="https://github.com/sinnnicholas/portfolio"><span class="dot" style="background:#1a7f37"></span>Case studies</a></li>
+    </ul>
+    <picture class="scene">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/badgers-dark.svg">
+      <img src="assets/badgers-light.svg" alt="An illustrated pack of chubby badgers running across the page" width="880" height="232">
+    </picture>
+
+    <div class="proof" role="list" aria-label="The work, in numbers">
+      <div class="stat" role="listitem"><div class="num">3</div><div class="cap">production systems, live now and in daily use</div></div>
+      <div class="stat" role="listitem"><div class="num">97</div><div class="cap">database migrations behind SPILL's current release</div></div>
+      <div class="stat" role="listitem"><div class="num">13,557</div><div class="cap">assertions passed in Connect's December 2026 release checks</div></div>
+      <div class="stat" role="listitem"><div class="num">777</div><div class="cap">tests in Public's December 2026 publish — 312 of them accessibility and form checks</div></div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>Nicholas Sinn</h1>
-  <p class="headline">I design and direct the building of web systems for a student-run peer-support organisation — specifying what gets built, setting the privacy, accessibility, and records rules it has to meet, and reviewing every change before it ships. The code is written by AI coding agents under my direction; the decisions, the standards, and the accountability are mine.</p>
-  <p class="where">Madison, Wisconsin · UW–Madison, Political Science (B.A. with Honors, May 2026), Certificate in Public Policy · I plan to start law school in fall 2027.</p>
+<section id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <h2 id="projects-h">projects</h2>
 
-  <h2>Projects</h2>
+    <article class="project">
+      <div class="project-head">
+        <span class="dot" style="background:#8250df" aria-hidden="true"></span>
+        <h3>Badger SPILL</h3>
+        <span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="url"><a href="https://badgerspill.org">badgerspill.org</a></p>
+      <p class="one-line">The operating platform for a confidential written peer-support service — intake, screening, assignment, response review, and delivery, with the access rules built in.</p>
+      <figure style="margin:0">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><span class="d" style="background:#e0655f"></span><span class="d" style="background:#e8b64c"></span><span class="d" style="background:#7fb069"></span><span class="addr">badgerspill.org</span></div>
+          <img src="assets/shot-spill.svg" alt="Badger SPILL's public homepage: 'Need to vent? Spill it to a fellow Badger'" width="1040" height="813" loading="lazy">
+        </div>
+        <figcaption>SPILL's public homepage. The service is confidential, so only its public face is shown — nothing from inside, ever.</figcaption>
+      </figure>
+      <div class="decision">
+        <p class="kicker">The decision that shaped it</p>
+        <p><strong>The service is confidential, not anonymous — and the system is built to that standard.</strong> Supporters work only with the submissions assigned to them, coordinators see the queues they oversee, and a submitter's identity is kept apart from the supporters who answer them. "Anonymous" would promise more than any real system delivers; "confidential" states what the controls actually do.</p>
+      </div>
+      <ul class="proof-list">
+        <li><strong>Verified before it ships:</strong> every set of changes passes an automated check suite, and the platform has been through separate audits of its live behaviour, confidentiality controls, accessibility, and live records.</li>
+        <li><strong>Records requests are proven, not searched:</strong> before a requester is told a search found nothing, an automated pass has to prove the record set is empty.</li>
+        <li><strong>Accessibility settings never leave the device:</strong> a seven-control settings panel (text size, contrast, theme, reduced motion, spacing, underlined links, focus outline) stored only on the visitor's own device.</li>
+      </ul>
+      <div class="project-links">
+        <a class="primary" href="https://badgerspill.org">Visit the live site</a>
+        <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-spill.md">Read the case study</a>
+      </div>
+    </article>
 
-  <div class="project">
-    <h3>Badger SPILL</h3>
-    <p>The operating platform for a confidential written peer-support service: intake, supporter queues, role permissions, records requests, and an accessibility settings panel. Live in production. The code is private because the service is confidential; the case study describes the system, the decisions behind it, and how it was checked.</p>
-    <p class="links"><a href="https://badgerspill.org">badgerspill.org</a> · <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-spill.md">Case study</a></p>
+    <article class="project">
+      <div class="project-head">
+        <span class="dot" style="background:#0969da" aria-hidden="true"></span>
+        <h3>Badger Supports Connect</h3>
+        <span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="url"><a href="https://home.badgersupports.org">home.badgersupports.org</a></p>
+      <p class="one-line">The members-only intranet for Badger Supports — directory, records, announcements, and admin tools, built to be run by whoever holds each role next.</p>
+      <figure style="margin:0">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><span class="d" style="background:#e0655f"></span><span class="d" style="background:#e8b64c"></span><span class="d" style="background:#7fb069"></span><span class="addr">home.badgersupports.org</span></div>
+          <img src="assets/shot-connect.svg" alt="Badger Supports Connect's public sign-in page" width="1040" height="813" loading="lazy">
+        </div>
+        <figcaption>Connect's sign-in page — the only part of a members-only system a visitor sees. The code is private; the case study is the evidence.</figcaption>
+      </figure>
+      <div class="decision">
+        <p class="kicker">The decision that shaped it</p>
+        <p><strong>Google is the normal door; the passkey is a step-up, not the front door.</strong> Members sign in with their university email through Google, a passkey is required as extra proof for sensitive actions, and the password exists only as a recovery fallback. New members sign in through Google from their first day — no temporary passwords to hand out and lose.</p>
+      </div>
+      <ul class="proof-list">
+        <li><strong>Checked at release scale:</strong> the December 2026 records release ran 124 check steps with 13,557 assertions passing before it went live.</li>
+        <li><strong>One named person answers records requests</strong> — routed to a single accountable handler, never a shared queue.</li>
+        <li><strong>Every word on the site is editable in the site,</strong> so a wording fix never waits on a code change.</li>
+      </ul>
+      <div class="project-links">
+        <a class="primary" href="https://home.badgersupports.org">Visit the live site</a>
+        <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-supports-connect.md">Read the case study</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <span class="dot" style="background:#c5050c" aria-hidden="true"></span>
+        <h3>Badger Supports Public</h3>
+        <span class="live"><span class="dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="url"><a href="https://public.badgersupports.org">public.badgersupports.org</a></p>
+      <p class="one-line">The organisation's public website — what peer support is, what is on offer, and how to reach it, understandable in one visit.</p>
+      <figure style="margin:0">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><span class="d" style="background:#e0655f"></span><span class="d" style="background:#e8b64c"></span><span class="d" style="background:#7fb069"></span><span class="addr">public.badgersupports.org</span></div>
+          <img src="assets/shot-public.svg" alt="The Badger Supports public website homepage" width="1040" height="813" loading="lazy">
+        </div>
+        <figcaption>The Public homepage. This project's code is public, so every claim in its case study can be checked against the repository itself.</figcaption>
+      </figure>
+      <div class="decision">
+        <p class="kicker">The decision that shaped it</p>
+        <p><strong>Publishing is a rehearsal, then a confirmation.</strong> Before any publish, the whole run happens once in a clean copy of the site — fresh install, real build, a test deploy that does not go live. The real run then repeats a run that already worked, so a publish is a confirmation, not a first test.</p>
+      </div>
+      <ul class="proof-list">
+        <li><strong>Open to inspection:</strong> the code, the commit history, and the check suites are public in the repository.</li>
+        <li><strong>777 tests passed in the December 2026 publish,</strong> including 312 accessibility and live-form checks.</li>
+        <li><strong>Design rules with teeth:</strong> every section sits in a container with a real visible boundary, and no photograph is used twice across the site.</li>
+      </ul>
+      <div class="project-links">
+        <a class="primary" href="https://public.badgersupports.org">Visit the live site</a>
+        <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-supports-public.md">Read the case study</a>
+        <a href="https://github.com/Badger-Gather/badgersupports">See the code</a>
+      </div>
+    </article>
+
+    <picture class="paws" aria-hidden="true">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/paws-dark.svg">
+      <img src="assets/paws-light.svg" alt="" width="880" height="32" loading="lazy">
+    </picture>
   </div>
+</section>
 
-  <div class="project">
-    <h3>Badger Supports Connect</h3>
-    <p>The members-only intranet for Badger Supports: Google and passkey sign-in, member directory, records requests, and admin tools. Live in production. The code is private; the case study covers the sign-in design, the records process, and the checks the site runs.</p>
-    <p class="links"><a href="https://home.badgersupports.org">home.badgersupports.org</a> · <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-supports-connect.md">Case study</a></p>
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">how I work</h2>
+    <div class="steps">
+      <div class="step"><span class="n" aria-hidden="true">1</span><h3>Specify</h3><p>I write what the system has to do, screen by screen, before anything is built.</p></div>
+      <div class="step"><span class="n" aria-hidden="true">2</span><h3>Set the rules</h3><p>Privacy, accessibility, and records requirements are fixed up front, as standards the work is measured against — not preferences.</p></div>
+      <div class="step"><span class="n" aria-hidden="true">3</span><h3>Direct the build</h3><p>AI coding agents write the code against the specification. I decide the trade-offs as they come up.</p></div>
+      <div class="step"><span class="n" aria-hidden="true">4</span><h3>Review every change</h3><p>Nothing ships on the builder's word. Changes are read against the specification and the rules before they are accepted.</p></div>
+      <div class="step"><span class="n" aria-hidden="true">5</span><h3>Verify</h3><p>Automated check suites, audits, and rehearsals prove the work does what the specification says — including the failures they catch.</p></div>
+      <div class="step"><span class="n" aria-hidden="true">6</span><h3>Release</h3><p>A publish repeats a run that already passed. If the evidence isn't there, it doesn't go live.</p></div>
+    </div>
+    <p class="honest">The honest version of my role: I am not the person typing the code, and this page doesn't pretend otherwise. What I bring is the part that decides whether a system deserves trust — the specification, the standards, the judgment calls, and the review. That is the same skill set I am taking to law school: reading rules closely, building systems that follow them, and being able to show the evidence.</p>
   </div>
+</section>
 
-  <div class="project">
-    <h3>Badger Supports Public</h3>
-    <p>The organisation's public website. Live, and the code is public, so the work — including its check suites and commit history — can be examined directly.</p>
-    <p class="links"><a href="https://public.badgersupports.org">public.badgersupports.org</a> · <a href="https://github.com/sinnnicholas/portfolio/blob/main/badger-supports-public.md">Case study</a> · <a href="https://github.com/Badger-Gather/badgersupports">Code</a></p>
+<section id="also" aria-labelledby="also-h">
+  <div class="wrap">
+    <h2 id="also-h">also</h2>
+    <ul class="roles">
+      <li><strong>Chair, 31st Session Student Activity Center Governing Board,</strong> UW–Madison</li>
+      <li><strong>Benefits Policy Analyst (LTE),</strong> Wisconsin Department of Employee Trust Funds</li>
+      <li><strong>Board Alumni Advisor, Badger Supports</strong> — formerly its Executive Director</li>
+    </ul>
   </div>
+</section>
 
-  <h2>Also</h2>
-  <ul>
-    <li>Chair, 31st Session Student Activity Center Governing Board, UW–Madison</li>
-    <li>Benefits Policy Analyst (LTE), Wisconsin Department of Employee Trust Funds</li>
-    <li>Board Alumni Advisor, Badger Supports (formerly its Executive Director)</li>
-  </ul>
-
-  <h2>Contact</h2>
-  <p><a href="mailto:sinnnicholas@gmail.com">sinnnicholas@gmail.com</a> · <a href="https://www.linkedin.com/in/nicholassinn/">LinkedIn</a> · <a href="https://github.com/sinnnicholas">GitHub</a></p>
-
-  <footer>Case studies: <a href="https://github.com/sinnnicholas/portfolio">github.com/sinnnicholas/portfolio</a></footer>
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">contact</h2>
+    <p>The fastest way to reach me is email. The case studies — the decisions, the verification, and what I would do differently — are in the portfolio repository.</p>
+    <ul class="chips">
+      <li><a href="mailto:sinnnicholas@gmail.com"><span class="dot" style="background:#c5050c"></span>sinnnicholas@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/nicholassinn/"><span class="dot" style="background:#0969da"></span>LinkedIn</a></li>
+      <li><a href="https://github.com/sinnnicholas"><span class="dot" style="background:#8250df"></span>GitHub</a></li>
+      <li><a href="https://github.com/sinnnicholas/portfolio"><span class="dot" style="background:#1a7f37"></span>Case studies</a></li>
+    </ul>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <picture class="scene">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/closing-dark.svg">
+      <img src="assets/closing-light.svg" alt="The badgers settled at their burrow" width="880" height="176" loading="lazy">
+    </picture>
+    <p class="closing-line">The badgers are off the clock.</p>
+    <p class="fine">Nicholas Sinn · Madison, Wisconsin · <a href="https://github.com/sinnnicholas/portfolio">Case studies on GitHub</a></p>
+  </div>
+</footer>
 </body>
 </html>
